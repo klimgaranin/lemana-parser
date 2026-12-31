@@ -23,8 +23,7 @@
 - База данных: PostgreSQL
 - Контейнеризация: Docker
 - IDE: VS Code
-- Среда разработки: WSL / терминал / CLI-инструменты
-- Рабочая среда этого проекта: Windows. Все инструкции запуска, установки и будущей упаковки должны проверяться с учётом чистого Windows-компьютера.
+- Рабочая среда этого проекта: нативный Windows, Python; WSL/Linux возможны для отдельной проверки. Все инструкции запуска, установки и упаковки сверять с текущей средой и кодом. PostgreSQL/Docker не добавлять ради общих предпочтений. GAS является отдельным экспериментальным транспортом, не основным приложением.
 
 ## Основной тип задач
 
@@ -60,14 +59,10 @@
 
 ## Правила работы в этом репозитории
 
-Перед выполнением любой новой задачи:
-1. сначала прочитай:
-   - `.codex/PROJECT_CONTEXT.md`
-   - `.codex/TASKS.md`
-   - `.codex/DECISIONS.md`
-2. потом кратко перескажи, как ты понял проект;
-3. перечисли текущие задачи;
-4. только после этого предлагай изменения.
+Перед задачей определить рабочую копию, запрос и риск. Выбрать нужные разделы `.codex/PROJECT_CONTEXT.md`, `.codex/TASKS.md`, `.codex/DECISIONS.md` и код/тесты по теме, не всю память. Историю искать только при необходимости. Общий процесс качества: [Developer_Knowledge/AGENTS.md](../Developer_Knowledge/AGENTS.md), если доступен; проектные границы действуют независимо. Нет обязательного пересказа, создания памяти или правок для аудита.
+
+- Обычный Git commit/push готовых проверенных правок в согласованной рабочей ветке выполнять без повторного вопроса: сверить remote, ветку, свой diff, секреты, отсутствие автодеплоя. Без force-push; аудит без правок, запрет пользователя и неразрешённая ветка исключают push.
+- Боевой прогон, реальные запросы, доступ к cookie/секретам, Web App/clasp и запись в таблицы требуют соответствующего отдельного поручения. По умолчанию профильные тесты и моки. Не выводить/не хранить реальные HAR/HTML, cookies, токены и рабочие Excel в Git или общих таблицах; сетевые данные редактировать. Не менять `.env` без отдельного поручения, не открывать публичный GAS-доступ или прокси без обязательной авторизации.
 
 Если каких-то данных не хватает:
 - не выдумывай;
@@ -104,6 +99,8 @@ This repository is a Python parser for `lemanapro.ru` catalog pages. Core code l
 
 ## Build, Test, and Development Commands
 
+Примеры ниже сверять с актуальным README и кодом; загрузка реального сайта, проверка авторизации, установка и очистка не входят автоматически в локальные тесты или аудит.
+
 Primary Windows setup:
 
 ```bat
@@ -132,9 +129,9 @@ python -m playwright install chromium
 scripts/test_dev.sh
 ```
 
-Use `.venv\Scripts\python.exe main.py --check-cookie --no-pause` or `.venv\Scripts\python.exe check_cookie.py` to diagnose authentication. Windows users can also run `get_cookie.bat`.
+Use `.venv\Scripts\python.exe main.py --check-cookie --no-pause` or `.venv\Scripts\python.exe check_cookie.py` only for an explicitly authorized local authentication check. Windows users may run `get_cookie.bat` themselves when that is the required procedure. Never output session values.
 
-Install dev tools with `.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`. Use `scripts\lint_win.bat`, `scripts\format_win.bat`, and `scripts\check_win.bat` before commits. Use `scripts\clean_dev.bat` after local runs if generated artifacts appear.
+Install dev tools with `.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`. Use `scripts\lint_win.bat`, `scripts\format_win.bat`, and `scripts\check_win.bat` before commits. Review exact scope before `scripts\clean_dev.bat`; do not delete foreign artifacts or run cleanup during read-only work.
 
 ## Coding Style & Naming Conventions
 
